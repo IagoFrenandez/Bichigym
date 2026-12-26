@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Datos privados de cada persona: solo ella puede leerlos y cambiarlos.
+    match /data/users/{uid}/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Terrarios compartidos para visitas: los ve cualquiera que haya entrado; solo su dueño los cambia.
+    match /visitas/{uid} {
+      allow read: if request.auth != null;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.bugs is list && request.resource.data.bugs.size() <= 25
+        && request.resource.data.decos is list && request.resource.data.decos.size() <= 6
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 24;
+    }
+    // Todo lo demás, cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

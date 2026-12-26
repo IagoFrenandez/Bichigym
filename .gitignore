@@ -1,0 +1,30 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencias y registros (por si algún día añades herramientas)
+node_modules/
+npm-debug.log*
+*.log
+
+# Firebase CLI (si lo usas para publicar reglas desde tu ordenador)
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Secretos de verdad (claves privadas, cuentas de servicio). Nunca los subas.
+.env
+.env.*
+*-service-account*.json
+serviceAccountKey.json
+
+# Ojo: firebase-config.js NO va aquí. GitHub Pages lo necesita para que funcione la cuenta,
+# y no es secreto: lo que protege tus datos son las reglas de firestore.rules.

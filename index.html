@@ -31,6 +31,7 @@ header{position:relative;padding-right:128px}#accB{position:absolute;right:68px;
 .nbSmall{font-size:13px;color:var(--mut)}
 @media(min-width:700px){#nbModal{align-items:center}}
 header{padding-top:max(10px,env(safe-area-inset-top))}
+@media(min-width:900px){body header{padding-right:calc(max(16px,(100vw - 1240px)/2 + 16px) + 164px)}body #accB{right:calc(max(16px,(100vw - 1240px)/2 + 16px) + 54px)}}
 </style>
 <meta name="claude:search" content="Bichigym es una mini app para motivarse en el gimnasio coleccionando bichos. Tiene unos 170 ejercicios de fuerza, cardio y movilidad, organizados por músculo y material, y cada uno con un insecto que lo representa haciendo el ejercicio en una animación. Si cumples la meta capturas el bicho en un bote y vive en un terrario animado. Incluye rutinas con tiempo estimado y real, un recomendador de rutinas según días, tiempo y perfil, calendario, comparativa de progreso y bichodex con curiosidades, al estilo de un juego de colección de criaturas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,14 +51,15 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 header{background:var(--moss);color:#eef5e6;padding:10px 16px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 header h1{font-size:34px;font-weight:800}
 header h1 span{color:var(--acc)}
-#stats{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
-.chip{background:rgba(255,255,255,.12);border-radius:99px;padding:3px 11px;font-size:14px;font-weight:700;white-space:nowrap}
+#stats{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:6px;margin-left:auto}
+.chip{background:rgba(255,255,255,.12);border-radius:99px;padding:0 11px;height:28px;display:inline-flex;align-items:center;box-sizing:border-box;line-height:1;font-size:14px;font-weight:700;white-space:nowrap;}
+#stats .chip{border:0;margin:0;gap:0;color:#eef5e6;font:700 14px Nunito,sans-serif;height:32px;position:relative;cursor:pointer}#stats .chip::after{content:'';position:absolute;inset:-6px -2px}#stats .chip.g{color:#ffe28a}#stats .chip.f{color:#ffc7b3}
 .chip.g{background:rgba(233,184,36,.22);color:#ffe28a}
 .chip.f{background:rgba(255,106,61,.25);color:#ffc7b3}
 </style>
 <header>
   <h1>Bichi<span>gym</span></h1>
-  <div id="stats"><span class="chip" id="cBugs">0 bichos</span><span class="chip" id="cSp">0/25 especies</span><span class="chip g" id="cGold">0 dorados</span><span class="chip f" id="cStreak">Racha 0</span></div>
+  <div id="stats"><button class="chip" id="cBugs" title="Ver el terrario">0 bichos</button><button class="chip" id="cSp" title="Abrir la Bichodex">0/25 especies</button><button class="chip g" id="cGold" title="Abrir la Bichodex">0 dorados</button><button class="chip f" id="cStreak" title="Ver tus días">Racha 0</button></div>
   <button id="accB" hidden>Invitado</button>
   <button id="helpB" aria-label="Ayuda y guía" title="Ayuda">?</button>
 </header>
@@ -136,7 +138,10 @@ header{position:relative;padding-right:68px}
 #card h3{font-size:20px}#card p{margin:1px 0 0;font-size:13px;line-height:1.3;color:var(--mut)}
 .tag{display:inline-block;background:var(--gold);color:#3a2a00;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-family:Nunito,sans-serif}
 #card .x{background:none;border:0;font-size:24px;width:44px;height:44px;margin:-8px -8px 0 auto;align-self:flex-start}
-@media(min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;padding:16px;gap:20px}#tw{border-radius:24px;padding:12px;position:sticky;top:16px}#terra{height:min(70vh,640px)}}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;padding:16px;gap:20px}#tw{border-radius:24px;padding:12px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}#terra{height:clamp(300px,calc(100vh - 290px),640px)}
+}
+@media(hover:hover) and (pointer:fine){button:not(:disabled),select,summary{cursor:pointer}button:not(:disabled):hover{filter:brightness(1.07)}#exList li:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 </style>
 <main>
 <section id="tw">
@@ -236,7 +241,7 @@ ul{list-style:none;margin:0;padding:0}
 .accl{display:grid;gap:6px}.accl button{min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:800;text-align:left;padding:6px 12px}.accl button[aria-pressed=true]{background:var(--moss);border-color:var(--moss);color:#fff}
 .chk{justify-content:space-between}.chk label{display:flex;gap:10px;align-items:center}
 #feedRow{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:10px}#feedRow[hidden]{display:none}
-#feedRow .food{background:rgba(255,255,255,.14);color:#eef5e6;padding:6px 12px;font-size:14px}#feedRow .food b{color:#ffd23f}
+#feedRow .food{background:rgba(255,255,255,.14);color:#eef5e6;padding:0 12px;height:34px;font-size:14px}#feedRow .food b{color:#ffd23f}
 #deadMsg{margin:8px 0 0;text-align:center;color:#ffc7b3;font-weight:800;font-size:14px}
 #feedAll{min-height:40px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-weight:800;padding:0 14px}#feedAll:disabled{background:rgba(255,255,255,.18);color:#cfe0c8}
 .hung{margin-top:6px}.hb{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.hb i{display:block;height:100%;background:#5fae43;border-radius:99px;transition:width .4s}.hb i.m{background:#e9b824}.hb i.l{background:#e0573b}
@@ -319,6 +324,11 @@ details.health{background:var(--soft);border-radius:14px;padding:10px 12px;margi
 #capB{display:grid;gap:8px}
 .nm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--mut);text-align:left}.nm input{flex:1;min-width:0;font:800 16px Nunito,sans-serif;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 #capB .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+@media(min-width:1100px){.cats{flex-wrap:wrap;overflow:visible}}
+@media(min-width:900px){.fsel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ header{padding-left:max(16px,calc((100vw - 1240px)/2 + 16px));padding-right:max(68px,calc((100vw - 1240px)/2 + 68px))}#helpB{right:max(16px,calc((100vw - 1240px)/2 + 16px))}
+ .ov .sheet{max-width:620px}#terra{height:clamp(300px,calc(100vh - 290px),640px)}}
 </style>
 <div class="ov" id="sh" hidden><div class="sheet" id="shIn" role="dialog" aria-modal="true"></div></div>
 <div class="ov" id="cap" hidden><div class="capbox"><canvas id="capcv"></canvas><h3 id="capT"></h3><div id="capC"></div><p id="capP"></p><p class="tip" id="capTip" hidden></p><div id="capB"></div></div></div>
@@ -2107,6 +2117,10 @@ function tuOffer(){let seen='1';try{seen=localStorage.getItem(TUK)}catch(e){}
  sh.hidden=false;$('#oYes').onclick=tuStart;$('#oNo').onclick=()=>{try{localStorage.setItem(TUK,'1')}catch(e){}closeSh()};
  shIn.querySelector('.x').addEventListener('click',()=>{try{localStorage.setItem(TUK,'1')}catch(e){}})}
 setTimeout(tuOffer,1500);
+
+const goTab=t=>{closeSh();setTab(t);const tb=document.querySelector('.tabs');if(tb&&tb.getBoundingClientRect().top>innerHeight*.6)tb.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#cBugs').onclick=()=>{closeSh();$('#tw').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#cSp').onclick=()=>goTab('dex');$('#cGold').onclick=()=>goTab('dex');$('#cStreak').onclick=()=>goTab('days');
 /* ---------- arranque ---------- */
 function start(dd){
  loadLocal();

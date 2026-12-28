@@ -1,5 +1,5 @@
 /* Bichigym · funciona sin conexión. Sube la versión al cambiar archivos para que los móviles la renueven. */
-const V='bichigym-v3';
+const V='bichigym-v5';
 const APP=['./','index.html','nube.js','firebase-config.js','vendor/firebase.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(APP)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

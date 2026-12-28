@@ -52,4 +52,4 @@ La configuración de `firebase-config.js` no es secreta: está pensada para ir d
 
 ## Al actualizar la app
 
-Cuando cambies cualquier archivo, sube el número de versión en la primera línea de `sw.js` (`bichigym-v3` › `bichigym-v4`) para que los móviles descarguen la nueva versión.
+Cuando cambies cualquier archivo, sube el número de versión en la primera línea de `sw.js` (`bichigym-v5` › `bichigym-v6`) para que los móviles descarguen la nueva versión.

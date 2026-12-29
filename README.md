@@ -11,7 +11,14 @@ Si no rellenas `firebase-config.js`, la app funciona solo como invitado.
 
 | Archivo | Para qué sirve |
 | --- | --- |
-| `index.html` | La app |
+| `index.html` | La estructura de la página (solo HTML) |
+| `css/` | Estilos por zonas: `base` (colores y variables), `cuenta`, `cabecera`, `terrario`, `ayuda`, `panel`, `hojas`, `responsive` |
+| `js/datos/` | Datos fijos: especies, ejercicios, explicación de cada ejercicio (`descripciones.js`), variaciones y músculos |
+| `js/nucleo/` | Lógica sin pantalla: progreso y metas, guardado, perfil y calorías, recomendador |
+| `js/dibujo/` | Dibujo en canvas: bichos, ficha animada y escenario |
+| `js/terrario/` | Terrarios, decoraciones, animación del terrario y comida |
+| `js/ui/` | Interfaz: pestañas, hojas, captura, tienda, decorar, compartir y ayuda |
+| `js/util.js`, `js/puente.js`, `js/arranque.js` | Utilidades comunes, puente con Firebase y arranque de la app |
 | `firebase-config.js` | Tu configuración de Firebase (la única que tienes que editar) |
 | `nube.js` | Inicio de sesión, sincronización y modo invitado |
 | `vendor/firebase.js` | Firebase 13.5.1 empaquetado (solo lo necesario) |
@@ -33,7 +40,7 @@ La configuración de `firebase-config.js` no es secreta: está pensada para ir d
 ## 2. Publicar en GitHub Pages
 
 1. Crea un repositorio en GitHub (en el plan gratuito tiene que ser público; tus datos no van ahí, solo la app).
-2. **Add file › Upload files:** sube todos los archivos y las carpetas `vendor` e `icons`, manteniendo la estructura. El `.gitignore` empieza por punto y algunos sistemas lo ocultan: si no lo ves, actívalo en «mostrar archivos ocultos» o créalo en GitHub con **Add file › Create new file** y pega su contenido.
+2. **Add file › Upload files:** sube todos los archivos y las carpetas `css`, `js`, `vendor` e `icons`, manteniendo la estructura. El `.gitignore` empieza por punto y algunos sistemas lo ocultan: si no lo ves, actívalo en «mostrar archivos ocultos» o créalo en GitHub con **Add file › Create new file** y pega su contenido.
 3. **Settings › Pages:** en *Source* elige *Deploy from a branch*, rama `main`, carpeta `/ (root)`, y guarda.
 4. En un par de minutos estará en `https://tuusuario.github.io/nombre-del-repo/`.
 5. Añade `tuusuario.github.io` a los dominios autorizados de Firebase (paso 1.6).
@@ -52,4 +59,6 @@ La configuración de `firebase-config.js` no es secreta: está pensada para ir d
 
 ## Al actualizar la app
 
-Cuando cambies cualquier archivo, sube el número de versión en la primera línea de `sw.js` (`bichigym-v5` › `bichigym-v6`) para que los móviles descarguen la nueva versión.
+Cuando cambies cualquier archivo, sube el número de versión al principio de `sw.js` (`bichigym-v6` › `bichigym-v7`) para que los móviles descarguen la nueva versión.
+
+Los archivos de `js/` no son módulos: se cargan en orden con `<script>` al final de `index.html` y comparten variables globales. Si añades uno nuevo, ponlo en `index.html` en el orden correcto (después de lo que usa al cargar) y añádelo también a las listas `CSS`/`JS` de `sw.js`.

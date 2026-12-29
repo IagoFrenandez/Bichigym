@@ -1,0 +1,13 @@
+/* botón de ayuda, guía paso a paso y preguntas */
+header{position:relative;padding-right:68px}
+#helpB{position:absolute;right:16px;top:max(10px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#eef5e6;font:800 20px Nunito,sans-serif;padding:0}
+#tuto{position:fixed;inset:0;z-index:120}
+#tuto[hidden]{display:none}
+#tuHole{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(8,16,11,.68);transition:all .25s ease;pointer-events:none;border:3px solid #ffd23f}
+#tuHole.none{width:0;height:0;left:50%;top:40%;border:0}
+#tuBox{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:top .25s ease}
+#tuBox h3{margin:0 0 6px;font-family:'Baloo 2',sans-serif;font-size:22px}#tuBox p{margin:0 0 12px;line-height:1.4;font-size:15px}
+.tuNav{display:flex;align-items:center;gap:8px}.tuNav .sp{flex:1;color:var(--mut);font-weight:800;font-size:13px}
+.tuNav button{min-height:44px;border-radius:12px;font:800 15px Nunito,sans-serif;padding:0 14px}
+#tuNext{background:var(--acc);color:#fff;border:0}#tuBack,#tuSkip{background:none;border:2px solid var(--line);color:var(--ink)}
+.faq details{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.faq summary{font-weight:800;cursor:pointer;min-height:28px}.faq p{margin:8px 0 0;line-height:1.45}

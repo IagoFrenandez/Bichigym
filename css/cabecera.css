@@ -1,0 +1,9 @@
+/* cabecera y contadores */
+header{background:var(--moss);color:#eef5e6;padding:10px 16px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+header h1{font-size:34px;font-weight:800}
+header h1 span{color:var(--acc)}
+#stats{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:6px;margin-left:auto}
+.chip{background:rgba(255,255,255,.12);border-radius:99px;padding:0 11px;height:28px;display:inline-flex;align-items:center;box-sizing:border-box;line-height:1;font-size:14px;font-weight:700;white-space:nowrap;}
+#stats .chip{border:0;margin:0;gap:0;color:#eef5e6;font:700 14px Nunito,sans-serif;height:32px;position:relative;cursor:pointer}#stats .chip::after{content:'';position:absolute;inset:-6px -2px}#stats .chip.g{color:#ffe28a}#stats .chip.f{color:#ffc7b3}
+.chip.g{background:rgba(233,184,36,.22);color:#ffe28a}
+.chip.f{background:rgba(255,106,61,.25);color:#ffc7b3}
